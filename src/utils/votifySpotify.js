@@ -135,3 +135,10 @@ export async function getSavedTracks(token, offset = 0) {
   });
   return (data.items || []).map((i) => i.track).filter((t) => t && t.id);
 }
+
+// Skips to the next song in the player's queue.
+export async function skipToNext(token) {
+  await axios.post(`${BASE}/me/player/next`, null, {
+    headers: authHeader(token),
+  });
+}

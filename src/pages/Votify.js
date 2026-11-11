@@ -38,6 +38,8 @@ import {
   getTracksBatch,
   getNowPlaying,
   addTrackToQueue,
+  getQueue,
+  skipToNext,
   getMyPlaylists,
   getPlaylistTracks,
   getSavedTracks,
@@ -56,6 +58,30 @@ import "../styles/Votify.css";
 
 // how close to the end of the current song we hand the next one to Spotify
 const DISPATCH_WINDOW_MS = 15000;
+
+// Calls fn every ms milliseconds. Browsers slow main-thread timers in hidden
+// tabs (Chrome drops them to about once a minute), which made the host miss
+// the handoff window whenever the Votify tab sat behind Spotify. Timers inside
+// a Web Worker keep their pace, so the worker does the counting. Falls back to
+// a plain interval if workers aren't available.
+function startTicker(ms, fn) {
+  try {
+    const url = URL.createObjectURL(
+      new Blob([`setInterval(() => postMessage(0), ${ms});`], {
+        type: "text/javascript",
+      })
+    );
+    const worker = new Worker(url);
+    worker.onmessage = () => fn();
+    return () => {
+      worker.terminate();
+      URL.revokeObjectURL(url);
+    };
+  } catch (e) {
+    const id = setInterval(fn, ms);
+    return () => clearInterval(id);
+  }
+}
 
 // the session rules; the host can change all of these from the gear menu
 const DEFAULT_SETTINGS = {
@@ -392,6 +418,12 @@ function Votify() {
   const lastPublishedToken = useRef(null);
   const lastEndsAt = useRef(null);
   const dispatchedFor = useRef(null);
+  // set when a song ended without a handoff (the heartbeat was asleep) and
+  // Spotify filled in with something nobody picked
+  const catchUpFor = useRef(null);
+  // the song we last saw playing and when it should finish, to tell a song
+  // that ran out on its own from one somebody skipped by hand
+  const lastSeenSong = useRef({ id: null, endsMs: 0 });
   const tracksRef = useRef([]);
   const orderModeRef = useRef("added");
   const settingsRef = useRef(DEFAULT_SETTINGS);
@@ -943,11 +975,42 @@ function Votify() {
         const playback = await getNowPlaying(refereeToken);
         if (playback && playback.item) {
           if (!cancelled) setNowPlaying(playback.item);
-          if (lastNowPlayingId.current !== playback.item.id) {
+          const prevId = lastNowPlayingId.current;
+          if (prevId !== playback.item.id) {
             lastNowPlayingId.current = playback.item.id;
             // update, never create: a closed room must stay closed
             await updateDoc(dataRef, { nowPlaying: playback.item.id });
+            // the last song ran out without anyone handing off a pick (the
+            // heartbeat was asleep, e.g. the computer napped) and the new one
+            // isn't the room's pick either: Spotify is filling in on its own
+            const seen = lastSeenSong.current;
+            const ranOut =
+              seen.id === prevId &&
+              seen.endsMs > 0 &&
+              Date.now() >= seen.endsMs - 5000;
+            if (prevId && ranOut) {
+              const room = await getDoc(dataRef);
+              const d = room.exists() ? room.data() : {};
+              const locked = d.lastLocked || {};
+              const isPick =
+                locked.id === playback.item.id ||
+                (!!locked.name && locked.name === playback.item.name);
+              catchUpFor.current =
+                d.dispatchedFor !== prevId && !isPick
+                  ? playback.item.id
+                  : null;
+            } else {
+              catchUpFor.current = null; // skipped by hand, leave it be
+            }
           }
+          lastSeenSong.current = {
+            id: playback.item.id,
+            endsMs: playback.is_playing
+              ? Date.now() +
+                ((playback.item.duration_ms || 0) -
+                  (playback.progress_ms || 0))
+              : 0,
+          };
         }
 
         // publish a rough song-end time so everyone can see roughly when
@@ -1007,6 +1070,7 @@ function Votify() {
             }).catch(() => {});
             updateDoc(dataRef, {
               lastLocked: {
+                id: t.id,
                 name: t.name || "",
                 at: stamp,
                 by: t.nominatedById || "",
@@ -1078,46 +1142,79 @@ function Votify() {
             buryTrack(t.id);
           }
 
-          // hand the next queued song to Spotify right before this one ends
+          // hand a song to Spotify for the current track. The claim in the
+          // session doc comes first, so a host and a deputy overlapping for a
+          // moment can't both send one. With skip, we also jump straight to
+          // it, but only if it really is next in Spotify's queue.
+          const handOff = async (forId, skip) => {
+            const claim = await getDoc(dataRef);
+            if (claim.exists() && claim.data().dispatchedFor === forId) {
+              dispatchedFor.current = forId;
+              return true;
+            }
+            await updateDoc(dataRef, { dispatchedFor: forId });
+            dispatchedFor.current = forId;
+            const next = queued[0];
+            try {
+              await addTrackToQueue(refereeToken, next.id);
+              await deleteDoc(trackDoc(next.id));
+              logLocked(next);
+            } catch (e) {
+              dispatchedFor.current = null;
+              await updateDoc(dataRef, { dispatchedFor: null }).catch(
+                () => {}
+              );
+              console.error("Dispatch failed:", e);
+              return false;
+            }
+            if (skip) {
+              try {
+                const upNext = await getQueue(refereeToken);
+                const first = upNext[0];
+                if (
+                  first &&
+                  (first.id === next.id ||
+                    (first.name && first.name === next.name))
+                ) {
+                  await skipToNext(refereeToken);
+                }
+              } catch (e) {
+                console.error("Skip to the room's pick failed:", e);
+              }
+            }
+            return true;
+          };
+
           if (
+            catchUpFor.current &&
             playback &&
             playback.item &&
-            playback.is_playing &&
-            queued.length > 0
+            playback.item.id !== catchUpFor.current
           ) {
+            catchUpFor.current = null; // the filler already moved on
+          }
+
+          const playingNow =
+            playback && playback.item && playback.is_playing
+              ? playback.item
+              : null;
+
+          if (playingNow && queued.length > 0) {
             const left =
-              (playback.item.duration_ms || 0) - (playback.progress_ms || 0);
-            if (
+              (playingNow.duration_ms || 0) - (playback.progress_ms || 0);
+            if (catchUpFor.current === playingNow.id) {
+              // a handoff was missed: send the room's pick now and skip the
+              // song Spotify picked on its own
+              if (await handOff(playingNow.id, true)) {
+                catchUpFor.current = null;
+              }
+            } else if (
               left > 0 &&
               left < DISPATCH_WINDOW_MS &&
-              dispatchedFor.current !== playback.item.id
+              dispatchedFor.current !== playingNow.id
             ) {
-              // claim the handoff in the session doc first, so a host and a
-              // deputy overlapping for a moment can't both send a song
-              const claim = await getDoc(dataRef);
-              if (
-                claim.exists() &&
-                claim.data().dispatchedFor === playback.item.id
-              ) {
-                dispatchedFor.current = playback.item.id;
-              } else {
-                await updateDoc(dataRef, {
-                  dispatchedFor: playback.item.id,
-                });
-                dispatchedFor.current = playback.item.id;
-                const next = queued[0];
-                try {
-                  await addTrackToQueue(refereeToken, next.id);
-                  await deleteDoc(trackDoc(next.id));
-                  logLocked(next);
-                } catch (e) {
-                  dispatchedFor.current = null;
-                  await updateDoc(dataRef, { dispatchedFor: null }).catch(
-                    () => {}
-                  );
-                  console.error("Dispatch failed:", e);
-                }
-              }
+              // the normal path: hand off right before this song ends
+              await handOff(playingNow.id, false);
             }
           }
         }
@@ -1126,11 +1223,23 @@ function Votify() {
       }
     };
 
-    tick();
-    const interval = setInterval(tick, 4000);
+    // never run two ticks at once if one is slow
+    let busy = false;
+    const safeTick = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        await tick();
+      } finally {
+        busy = false;
+      }
+    };
+
+    safeTick();
+    const stopTicker = startTicker(4000, safeTick);
     return () => {
       cancelled = true;
-      clearInterval(interval);
+      stopTicker();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [role, token, hostToken, sessionID, user]);
@@ -1149,6 +1258,7 @@ function Votify() {
     lastPublishedToken.current = null;
     lastEndsAt.current = null;
     dispatchedFor.current = null;
+    catchUpFor.current = null;
     Object.values(LS).forEach(clearLS);
   };
 
@@ -1213,6 +1323,7 @@ function Votify() {
       lastNowPlayingId.current = null;
       lastPublishedToken.current = token;
       dispatchedFor.current = null;
+      catchUpFor.current = null;
       writeLS(LS.role, "host");
       writeLS(LS.sessionID, id);
       writeLS(LS.leader, user);
@@ -1252,6 +1363,7 @@ function Votify() {
         lastNowPlayingId.current = null;
         lastPublishedToken.current = null; // republish a fresh token next tick
         dispatchedFor.current = null;
+        catchUpFor.current = null;
         writeLS(LS.role, "host");
         writeLS(LS.sessionID, id);
         writeLS(LS.leader, data.leader || user);
@@ -1332,6 +1444,7 @@ function Votify() {
     lastNowPlayingId.current = null;
     lastEndsAt.current = null;
     dispatchedFor.current = null;
+    catchUpFor.current = null;
     if (wasGuest) setUser("");
     [LS.role, LS.sessionID, LS.leader, LS.name].forEach(clearLS);
   };

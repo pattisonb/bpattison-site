@@ -15,6 +15,7 @@ import {
   FaQrcode,
   FaHeart,
   FaRegHeart,
+  FaTrashAlt,
 } from "react-icons/fa";
 import QRCode from "qrcode";
 import {
@@ -295,9 +296,25 @@ function SearchResult({ track, onNominate, nominated }) {
   );
 }
 
-function SessionTrack({ track, position, voter, onVote, purgatory, rules }) {
+function SessionTrack({
+  track,
+  position,
+  voter,
+  onVote,
+  onRemove,
+  purgatory,
+  rules,
+}) {
   const score = trackScore(track);
   const canVote = voter !== (track.nominatedById || track.nominatedBy);
+
+  // removing takes two taps so a stray tap can't pull your song
+  const [confirming, setConfirming] = useState(false);
+  useEffect(() => {
+    if (!confirming) return undefined;
+    const timer = setTimeout(() => setConfirming(false), 3000);
+    return () => clearTimeout(timer);
+  }, [confirming]);
   const votedUp = (track.upvotes || []).includes(voter);
   const votedDown = (track.downvotes || []).includes(voter);
   const albumImage = track.album?.images?.[0]?.url;
@@ -340,6 +357,26 @@ function SessionTrack({ track, position, voter, onVote, purgatory, rules }) {
         )}
       </div>
       <div className="votify-vote">
+        {!canVote && onRemove && (
+          <button
+            className={`votify-remove-btn${confirming ? " confirming" : ""}`}
+            onClick={() => {
+              if (confirming) {
+                setConfirming(false);
+                onRemove(track);
+              } else {
+                setConfirming(true);
+              }
+            }}
+            aria-label={
+              confirming ? `Confirm removing ${track.name}` : `Remove ${track.name}`
+            }
+            title="Remove your nomination"
+          >
+            <FaTrashAlt />
+            {confirming && <span>Remove?</span>}
+          </button>
+        )}
         <button
           className={`votify-vote-btn up${votedUp ? " active" : ""}`}
           onClick={() => onVote(track, true)}
@@ -1587,6 +1624,27 @@ function Votify() {
     );
   };
 
+  // nominators can pull their own song any time before it locks in. No
+  // graveyard entry: taking back your own pick isn't the room voting it off.
+  const removeNomination = async (track) => {
+    if (voterId !== (track.nominatedById || track.nominatedBy)) return;
+    const ref = doc(votifyDb, `${sessionID}:tracks`, track.id);
+    try {
+      // the heartbeat may have just sent it to Spotify; then it's too late
+      const snap = await getDoc(ref);
+      if (!snap.exists()) {
+        notify(`"${track.name}" already locked in.`);
+        return;
+      }
+      setNominatedTracks((prev) => prev.filter((t) => t.id !== track.id));
+      await deleteDoc(ref);
+      notify(`Removed "${track.name}".`);
+    } catch (e) {
+      console.error("Remove failed:", e);
+      notify("Couldn't remove that song. Try again.");
+    }
+  };
+
   const nominatedIds = nominatedTracks.map((t) => t.id);
   const queuedTracks = orderTracks(
     nominatedTracks.filter((t) => trackScore(t) > 0 && !t.purgatoryAt),
@@ -2273,6 +2331,7 @@ function Votify() {
                       position={i + 1}
                       voter={voterId}
                       onVote={castVote}
+                      onRemove={removeNomination}
                       rules={settings}
                     />
                   ))}
@@ -2295,6 +2354,7 @@ function Votify() {
                       track={track}
                       voter={voterId}
                       onVote={castVote}
+                      onRemove={removeNomination}
                       purgatory
                       rules={settings}
                     />

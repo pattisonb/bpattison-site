@@ -4,6 +4,7 @@ import {
   FaVoteYea,
   FaLayerGroup,
   FaHashtag,
+  FaFootballBall,
 } from "react-icons/fa";
 
 export const ProjectsData = [
@@ -36,6 +37,16 @@ export const ProjectsData = [
     tag: "Web app",
     icon: FaVoteYea,
     accent: "#4f46e5",
+  },
+  {
+    title: "Pocket College Football",
+    blurb:
+      "A college football game Manov and I built together. Pick a team and play it out right in your browser.",
+    href: "https://pocketcollegefootball.com/",
+    internal: false,
+    tag: "Game",
+    icon: FaFootballBall,
+    accent: "#b45309",
   },
   {
     title: "Anim",

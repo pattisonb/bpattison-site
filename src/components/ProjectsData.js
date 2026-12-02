@@ -4,8 +4,8 @@ import {
   FaVoteYea,
   FaLayerGroup,
   FaHashtag,
-  FaFootballBall,
 } from "react-icons/fa";
+import pocketCollegeFootballLogo from "../assets/pocket-college-football.svg";
 
 export const ProjectsData = [
   {
@@ -41,12 +41,12 @@ export const ProjectsData = [
   {
     title: "Pocket College Football",
     blurb:
-      "A college football game Manov and I built together. Pick a team and play it out right in your browser.",
+      "A football game I made with a friend.",
     href: "https://pocketcollegefootball.com/",
     internal: false,
     tag: "Game",
-    icon: FaFootballBall,
-    accent: "#b45309",
+    logo: pocketCollegeFootballLogo,
+    accent: "#7a1f2b",
   },
   {
     title: "Anim",

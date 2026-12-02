@@ -5,8 +5,19 @@ import {
   FaLayerGroup,
   FaHashtag,
 } from "react-icons/fa";
+import pocketCollegeFootballLogo from "../assets/pocket-college-football.svg";
 
 export const ProjectsData = [
+  {
+    title: "Pocket College Football",
+    blurb:
+      "A football game I made with a friend.",
+    href: "https://pocketcollegefootball.com/",
+    internal: false,
+    tag: "Game",
+    logo: pocketCollegeFootballLogo,
+    accent: "#7a1f2b",
+  },
   {
     title: "Spotify Stats",
     blurb:

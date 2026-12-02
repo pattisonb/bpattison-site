@@ -4,20 +4,24 @@ import { FaArrowRight, FaArrowUpRightFromSquare } from "react-icons/fa6";
 import "../styles/ProjectCard.css";
 
 const ProjectCard = ({ project }) => {
-  const { title, blurb, href, internal, tag, icon: Icon, accent } = project;
+  const { title, blurb, href, internal, tag, icon: Icon, logo, accent } = project;
 
   const inner = (
     <>
       <div className="project-card-top">
-        <span
-          className="project-icon"
-          style={{
-            background: `${accent}14`,
-            color: accent,
-          }}
-        >
-          <Icon />
-        </span>
+        {logo ? (
+          <img className="project-icon project-logo" src={logo} alt="" />
+        ) : (
+          <span
+            className="project-icon"
+            style={{
+              background: `${accent}14`,
+              color: accent,
+            }}
+          >
+            <Icon />
+          </span>
+        )}
         <span className="tag">{tag}</span>
       </div>
       <h3 className="project-title">{title}</h3>

@@ -9,6 +9,16 @@ import pocketCollegeFootballLogo from "../assets/pocket-college-football.svg";
 
 export const ProjectsData = [
   {
+    title: "Pocket College Football",
+    blurb:
+      "A football game I made with a friend.",
+    href: "https://pocketcollegefootball.com/",
+    internal: false,
+    tag: "Game",
+    logo: pocketCollegeFootballLogo,
+    accent: "#7a1f2b",
+  },
+  {
     title: "Spotify Stats",
     blurb:
       "Shows what I'm playing right now, plus my most-played tracks and artists. It pulls straight from the Spotify API.",
@@ -37,16 +47,6 @@ export const ProjectsData = [
     tag: "Web app",
     icon: FaVoteYea,
     accent: "#4f46e5",
-  },
-  {
-    title: "Pocket College Football",
-    blurb:
-      "A football game I made with a friend.",
-    href: "https://pocketcollegefootball.com/",
-    internal: false,
-    tag: "Game",
-    logo: pocketCollegeFootballLogo,
-    accent: "#7a1f2b",
   },
   {
     title: "Anim",

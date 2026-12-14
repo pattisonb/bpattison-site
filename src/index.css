@@ -3,21 +3,25 @@
 :root {
   color-scheme: light;
 
-  --brand: #4f46e5;
-  --brand-600: #4338ca;
-  --brand-700: #3730a3;
-  --brand-soft: #eef2ff;
+  /* every neutral shares one hue, and every brand shade shares another */
+  --hue: 222;
+  --brand-hue: 243;
+
+  --brand: hsl(var(--brand-hue) 75% 59%);
+  --brand-600: hsl(var(--brand-hue) 58% 51%);
+  --brand-700: hsl(var(--brand-hue) 54% 41%);
+  --brand-soft: hsl(var(--brand-hue) 100% 97%);
   --violet: #7c3aed;
 
   --bg: #ffffff;
-  --bg-alt: #f8fafc;
+  --bg-alt: hsl(var(--hue) 40% 98%);
   --surface: #ffffff;
-  --border: #e6e8ef;
-  --border-strong: #d3d7e3;
+  --border: hsl(var(--hue) 22% 92%);
+  --border-strong: hsl(var(--hue) 20% 86%);
 
-  --text: #0f172a;
-  --text-soft: #475569;
-  --text-muted: #94a3b8;
+  --text: hsl(var(--hue) 47% 11%);
+  --text-soft: hsl(var(--hue) 16% 35%);
+  --text-muted: hsl(var(--hue) 12% 46%);
 
   --spotify: #1db954;
   --gold: #f59e0b;
@@ -25,9 +29,9 @@
 
   --nav-bg: rgba(255, 255, 255, 0.8);
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 6px 20px -6px rgba(15, 23, 42, 0.12);
-  --shadow-lg: 0 20px 45px -20px rgba(79, 70, 229, 0.35);
+  --shadow-sm: 0 1px 2px hsl(var(--hue) 47% 11% / 0.05);
+  --shadow-md: 0 6px 20px -6px hsl(var(--hue) 47% 11% / 0.12);
+  --shadow-lg: 0 20px 45px -20px hsl(var(--brand-hue) 75% 59% / 0.35);
 
   --radius-sm: 10px;
   --radius: 16px;
@@ -43,26 +47,26 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --brand: #818cf8;
-  --brand-600: #6366f1;
-  --brand-700: #c7d2fe;
-  --brand-soft: rgba(99, 102, 241, 0.18);
+  --brand: hsl(var(--brand-hue) 92% 76%);
+  --brand-600: hsl(var(--brand-hue) 84% 67%);
+  --brand-700: hsl(var(--brand-hue) 94% 89%);
+  --brand-soft: hsl(var(--brand-hue) 84% 67% / 0.18);
   --violet: #a78bfa;
 
-  --bg: #0b1120;
-  --bg-alt: #0f172a;
-  --surface: #131c31;
-  --border: #1e293b;
-  --border-strong: #334155;
+  --bg: hsl(var(--hue) 49% 8%);
+  --bg-alt: hsl(var(--hue) 47% 11%);
+  --surface: hsl(var(--hue) 44% 13%);
+  --border: hsl(var(--hue) 33% 17%);
+  --border-strong: hsl(var(--hue) 25% 27%);
 
-  --text: #e2e8f0;
-  --text-soft: #94a3b8;
-  --text-muted: #64748b;
+  --text: hsl(var(--hue) 32% 91%);
+  --text-soft: hsl(var(--hue) 20% 65%);
+  --text-muted: hsl(var(--hue) 14% 58%);
 
   --spotify: #1ed760;
   --teal: #2dd4bf;
 
-  --nav-bg: rgba(11, 17, 32, 0.78);
+  --nav-bg: hsl(var(--hue) 49% 8% / 0.78);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 6px 20px -6px rgba(0, 0, 0, 0.5);
@@ -292,6 +296,33 @@
 
 html {
   scroll-behavior: smooth;
+  hanging-punctuation: first last;
+}
+
+/* nothing on the site should ever scroll sideways */
+html,
+body {
+  overflow-x: clip;
+}
+
+input,
+textarea {
+  hanging-punctuation: none;
+}
+
+/* keyboard focus always shows, on every control */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
+}
+
+button {
+  white-space: nowrap;
 }
 
 body {
@@ -320,8 +351,40 @@ img {
   display: block;
 }
 
-code {
+code,
+pre,
+kbd,
+samp {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  font-variant-numeric: slashed-zero;
+}
+
+/* page-top tint: each hero names its colour in --fade and gets the same eased fade */
+.hero,
+.projects-hero,
+.spotify-hero,
+.tictactoe-hero,
+.votify-hero {
+  background-color: var(--bg);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--fade) 100%, transparent) 0%,
+    color-mix(in srgb, var(--fade) 98.7%, transparent) 8.1%,
+    color-mix(in srgb, var(--fade) 95.1%, transparent) 15.5%,
+    color-mix(in srgb, var(--fade) 89.6%, transparent) 22.5%,
+    color-mix(in srgb, var(--fade) 82.5%, transparent) 29%,
+    color-mix(in srgb, var(--fade) 74.1%, transparent) 35.3%,
+    color-mix(in srgb, var(--fade) 64.8%, transparent) 41.2%,
+    color-mix(in srgb, var(--fade) 55%, transparent) 47.1%,
+    color-mix(in srgb, var(--fade) 45%, transparent) 52.9%,
+    color-mix(in srgb, var(--fade) 35.2%, transparent) 58.8%,
+    color-mix(in srgb, var(--fade) 25.9%, transparent) 64.7%,
+    color-mix(in srgb, var(--fade) 17.5%, transparent) 71%,
+    color-mix(in srgb, var(--fade) 10.4%, transparent) 77.5%,
+    color-mix(in srgb, var(--fade) 4.9%, transparent) 84.5%,
+    color-mix(in srgb, var(--fade) 1.3%, transparent) 91.9%,
+    transparent 100%
+  );
 }
 
 .container {
@@ -365,18 +428,20 @@ code {
   border-radius: 999px;
   border: 1px solid transparent;
   cursor: pointer;
+  white-space: nowrap;
   transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-primary {
   background: var(--brand);
   color: #fff;
-  box-shadow: var(--shadow-md);
+  /* a shadow under colour takes that colour */
+  box-shadow: 0 6px 20px -6px color-mix(in srgb, var(--brand-600) 55%, transparent);
 }
 .btn-primary:hover {
   background: var(--brand-600);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 18px 36px -16px color-mix(in srgb, var(--brand-600) 70%, transparent);
 }
 
 .btn-ghost {
@@ -392,7 +457,7 @@ code {
 
 .tag {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   padding: 4px 10px;

@@ -1,5 +1,5 @@
 .projects-hero {
-  background: linear-gradient(180deg, rgba(13, 148, 136, 0.08) 0%, var(--bg) 100%);
+  --fade: rgba(13, 148, 136, 0.08);
   padding: 64px 0 40px;
 }
 

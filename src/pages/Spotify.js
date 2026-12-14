@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { FaSpotify, FaChevronDown } from "react-icons/fa";
+import { FaChevronDown } from "react-icons/fa";
 import {
   getNowPlayingItem,
   getRecentlyPlayed,
@@ -223,14 +223,7 @@ function Spotify() {
     <div className="spotify-page">
       <section className="spotify-hero">
         <div className="container">
-          <span className="section-label spotify-label">
-            <FaSpotify /> Spotify
-          </span>
           <h1>What I'm listening to</h1>
-          <p>
-            Pulled live from my Spotify: what's playing right now, recent plays,
-            and my most-played tracks and artists.
-          </p>
         </div>
       </section>
 

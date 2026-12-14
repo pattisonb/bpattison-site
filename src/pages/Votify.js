@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   FaSpotify,
-  FaVoteYea,
   FaCheck,
   FaTimes,
   FaPlus,
@@ -1856,18 +1855,10 @@ function Votify() {
     <div className="votify-page">
       <section className="votify-hero">
         <div className="container">
-          <span className="section-label votify-label">
-            <FaVoteYea /> Votify
-          </span>
           <div className="votify-title-row">
             <img src={VotifyLogo} alt="Votify logo" className="votify-logo" />
             <h1>Vote on what plays next</h1>
           </div>
-          <p>
-            Host a session, share the code, and let the room pick the music.
-            The host logs in with Spotify; everyone else just joins with a name
-            and votes.
-          </p>
           <button className="votify-info-btn" onClick={() => setShowInfo(true)}>
             <FaInfoCircle /> How it works
           </button>

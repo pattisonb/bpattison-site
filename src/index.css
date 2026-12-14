@@ -1,76 +1,75 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap');
 
 :root {
   color-scheme: light;
 
-  /* every neutral shares one hue, and every brand shade shares another */
-  --hue: 222;
-  --brand-hue: 243;
+  /* every neutral shares one hue, and every accent shade shares another */
+  --hue: 40;
+  --brand-hue: 12;
 
-  --brand: hsl(var(--brand-hue) 75% 59%);
-  --brand-600: hsl(var(--brand-hue) 58% 51%);
-  --brand-700: hsl(var(--brand-hue) 54% 41%);
-  --brand-soft: hsl(var(--brand-hue) 100% 97%);
-  --violet: #7c3aed;
+  --brand: hsl(var(--brand-hue) 82% 45%);
+  --brand-600: hsl(var(--brand-hue) 84% 38%);
+  --brand-700: hsl(var(--brand-hue) 80% 30%);
+  --brand-soft: hsl(var(--brand-hue) 85% 94%);
 
-  --bg: #ffffff;
-  --bg-alt: hsl(var(--hue) 40% 98%);
-  --surface: #ffffff;
-  --border: hsl(var(--hue) 22% 92%);
-  --border-strong: hsl(var(--hue) 20% 86%);
-
-  --text: hsl(var(--hue) 47% 11%);
-  --text-soft: hsl(var(--hue) 16% 35%);
-  --text-muted: hsl(var(--hue) 12% 46%);
-
+  /* the one-accent look: these older names all point at it */
+  --violet: var(--brand);
+  --teal: var(--brand);
+  --gold: var(--text);
   --spotify: #1db954;
-  --gold: #f59e0b;
-  --teal: #0d9488;
 
-  --nav-bg: rgba(255, 255, 255, 0.8);
+  --bg: hsl(var(--hue) 30% 97%);
+  --bg-alt: hsl(var(--hue) 22% 93%);
+  --surface: hsl(var(--hue) 40% 99%);
+  --border: hsl(var(--hue) 14% 85%);
+  --border-strong: hsl(var(--hue) 9% 70%);
 
-  --shadow-sm: 0 1px 2px hsl(var(--hue) 47% 11% / 0.05);
-  --shadow-md: 0 6px 20px -6px hsl(var(--hue) 47% 11% / 0.12);
-  --shadow-lg: 0 20px 45px -20px hsl(var(--brand-hue) 75% 59% / 0.35);
+  --text: hsl(var(--hue) 10% 9%);
+  --text-soft: hsl(var(--hue) 6% 30%);
+  --text-muted: hsl(var(--hue) 5% 42%);
 
-  --radius-sm: 10px;
-  --radius: 16px;
-  --radius-lg: 24px;
+  --nav-bg: hsl(var(--hue) 30% 97% / 0.86);
+
+  --shadow-sm: 0 1px 2px hsl(var(--hue) 20% 10% / 0.05);
+  --shadow-md: 0 8px 24px -10px hsl(var(--hue) 20% 10% / 0.16);
+  --shadow-lg: 0 20px 45px -20px hsl(var(--hue) 20% 10% / 0.3);
+
+  --radius-pill: 8px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
   --nav-h: 68px;
   --maxw: 1120px;
 
-  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 /* Dark Mode */
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --brand: hsl(var(--brand-hue) 92% 76%);
-  --brand-600: hsl(var(--brand-hue) 84% 67%);
-  --brand-700: hsl(var(--brand-hue) 94% 89%);
-  --brand-soft: hsl(var(--brand-hue) 84% 67% / 0.18);
-  --violet: #a78bfa;
-
-  --bg: hsl(var(--hue) 49% 8%);
-  --bg-alt: hsl(var(--hue) 47% 11%);
-  --surface: hsl(var(--hue) 44% 13%);
-  --border: hsl(var(--hue) 33% 17%);
-  --border-strong: hsl(var(--hue) 25% 27%);
-
-  --text: hsl(var(--hue) 32% 91%);
-  --text-soft: hsl(var(--hue) 20% 65%);
-  --text-muted: hsl(var(--hue) 14% 58%);
-
+  --brand: hsl(var(--brand-hue) 88% 62%);
+  --brand-600: hsl(var(--brand-hue) 84% 54%);
+  --brand-700: hsl(var(--brand-hue) 92% 80%);
+  --brand-soft: hsl(var(--brand-hue) 84% 55% / 0.16);
   --spotify: #1ed760;
-  --teal: #2dd4bf;
 
-  --nav-bg: hsl(var(--hue) 49% 8% / 0.78);
+  --bg: hsl(var(--hue) 8% 7%);
+  --bg-alt: hsl(var(--hue) 7% 10%);
+  --surface: hsl(var(--hue) 7% 12%);
+  --border: hsl(var(--hue) 6% 20%);
+  --border-strong: hsl(var(--hue) 5% 34%);
+
+  --text: hsl(var(--hue) 20% 92%);
+  --text-soft: hsl(var(--hue) 8% 68%);
+  --text-muted: hsl(var(--hue) 6% 56%);
+
+  --nav-bg: hsl(var(--hue) 8% 7% / 0.82);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 6px 20px -6px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 20px 45px -20px rgba(0, 0, 0, 0.65);
+  --shadow-md: 0 8px 24px -10px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 20px 45px -20px rgba(0, 0, 0, 0.7);
 }
 
 /* Craigslist Mode */
@@ -103,6 +102,7 @@
   --shadow-md: none;
   --shadow-lg: none;
 
+  --radius-pill: 0px;
   --radius-sm: 0px;
   --radius: 0px;
   --radius-lg: 0px;
@@ -322,6 +322,7 @@ textarea {
 }
 
 button {
+  font-family: inherit;
   white-space: nowrap;
 }
 
@@ -337,8 +338,10 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   color: var(--text);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  font-weight: 700;
+  text-wrap: balance;
 }
 
 a {
@@ -359,32 +362,21 @@ samp {
   font-variant-numeric: slashed-zero;
 }
 
-/* page-top tint: each hero names its colour in --fade and gets the same eased fade */
-.hero,
+/* page headers: one big heading, nothing under it */
 .projects-hero,
 .spotify-hero,
 .tictactoe-hero,
 .votify-hero {
-  background-color: var(--bg);
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--fade) 100%, transparent) 0%,
-    color-mix(in srgb, var(--fade) 98.7%, transparent) 8.1%,
-    color-mix(in srgb, var(--fade) 95.1%, transparent) 15.5%,
-    color-mix(in srgb, var(--fade) 89.6%, transparent) 22.5%,
-    color-mix(in srgb, var(--fade) 82.5%, transparent) 29%,
-    color-mix(in srgb, var(--fade) 74.1%, transparent) 35.3%,
-    color-mix(in srgb, var(--fade) 64.8%, transparent) 41.2%,
-    color-mix(in srgb, var(--fade) 55%, transparent) 47.1%,
-    color-mix(in srgb, var(--fade) 45%, transparent) 52.9%,
-    color-mix(in srgb, var(--fade) 35.2%, transparent) 58.8%,
-    color-mix(in srgb, var(--fade) 25.9%, transparent) 64.7%,
-    color-mix(in srgb, var(--fade) 17.5%, transparent) 71%,
-    color-mix(in srgb, var(--fade) 10.4%, transparent) 77.5%,
-    color-mix(in srgb, var(--fade) 4.9%, transparent) 84.5%,
-    color-mix(in srgb, var(--fade) 1.3%, transparent) 91.9%,
-    transparent 100%
-  );
+  padding: 72px 0 0;
+  margin-bottom: 44px;
+}
+
+.projects-hero h1,
+.spotify-hero h1,
+.tictactoe-hero h1,
+.votify-hero h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  margin: 0;
 }
 
 .container {
@@ -425,7 +417,7 @@ samp {
   font-weight: 600;
   font-size: 0.95rem;
   padding: 12px 22px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid transparent;
   cursor: pointer;
   white-space: nowrap;
@@ -433,25 +425,23 @@ samp {
 }
 
 .btn-primary {
-  background: var(--brand);
-  color: #fff;
-  /* a shadow under colour takes that colour */
-  box-shadow: 0 6px 20px -6px color-mix(in srgb, var(--brand-600) 55%, transparent);
+  background: var(--text);
+  color: var(--bg);
 }
 .btn-primary:hover {
-  background: var(--brand-600);
+  background: var(--brand);
+  color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 18px 36px -16px color-mix(in srgb, var(--brand-600) 70%, transparent);
 }
 
 .btn-ghost {
-  background: var(--surface);
+  background: transparent;
   color: var(--text);
   border-color: var(--border-strong);
 }
 .btn-ghost:hover {
-  border-color: var(--brand);
-  color: var(--brand);
+  border-color: var(--text);
+  color: var(--text);
   transform: translateY(-2px);
 }
 
@@ -461,7 +451,7 @@ samp {
   font-weight: 600;
   letter-spacing: 0.03em;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--brand-soft);
   color: var(--brand-700);
 }

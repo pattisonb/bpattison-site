@@ -4,13 +4,18 @@
   color-scheme: light;
 
   /* every neutral shares one hue, and every accent shade shares another */
-  --hue: 40;
-  --brand-hue: 12;
+  --hue: 222;
+  --brand-hue: 160;
 
-  --brand: hsl(var(--brand-hue) 82% 45%);
-  --brand-600: hsl(var(--brand-hue) 84% 38%);
-  --brand-700: hsl(var(--brand-hue) 80% 30%);
-  --brand-soft: hsl(var(--brand-hue) 85% 94%);
+  /* navy does the talking, mint does the pointing. On a light page the
+     accent used for words is a deep shade of the mint so it stays readable */
+  --brand: hsl(var(--brand-hue) 64% 26%);
+  --brand-600: hsl(var(--brand-hue) 66% 21%);
+  --brand-700: hsl(var(--brand-hue) 60% 18%);
+  --brand-soft: hsl(var(--brand-hue) 60% 90%);
+  --mint: hsl(var(--brand-hue) 62% 68%);
+  --navy: hsl(var(--hue) 47% 14%);
+  --on-brand: #fff;
 
   /* the one-accent look: these older names all point at it */
   --violet: var(--brand);
@@ -18,17 +23,17 @@
   --gold: var(--text);
   --spotify: #1db954;
 
-  --bg: hsl(var(--hue) 30% 97%);
-  --bg-alt: hsl(var(--hue) 22% 93%);
-  --surface: hsl(var(--hue) 40% 99%);
-  --border: hsl(var(--hue) 14% 85%);
-  --border-strong: hsl(var(--hue) 9% 70%);
+  --bg: hsl(var(--hue) 40% 98%);
+  --bg-alt: hsl(var(--hue) 30% 94%);
+  --surface: #ffffff;
+  --border: hsl(var(--hue) 20% 87%);
+  --border-strong: hsl(var(--hue) 14% 72%);
 
-  --text: hsl(var(--hue) 10% 9%);
-  --text-soft: hsl(var(--hue) 6% 30%);
-  --text-muted: hsl(var(--hue) 5% 42%);
+  --text: var(--navy);
+  --text-soft: hsl(var(--hue) 20% 32%);
+  --text-muted: hsl(var(--hue) 14% 44%);
 
-  --nav-bg: hsl(var(--hue) 30% 97% / 0.86);
+  --nav-bg: hsl(var(--hue) 40% 98% / 0.86);
 
   --shadow-sm: 0 1px 2px hsl(var(--hue) 20% 10% / 0.05);
   --shadow-md: 0 8px 24px -10px hsl(var(--hue) 20% 10% / 0.16);
@@ -49,23 +54,24 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --brand: hsl(var(--brand-hue) 88% 62%);
-  --brand-600: hsl(var(--brand-hue) 84% 54%);
-  --brand-700: hsl(var(--brand-hue) 92% 80%);
-  --brand-soft: hsl(var(--brand-hue) 84% 55% / 0.16);
+  --brand: hsl(var(--brand-hue) 62% 68%);
+  --brand-600: hsl(var(--brand-hue) 58% 60%);
+  --brand-700: hsl(var(--brand-hue) 70% 82%);
+  --brand-soft: hsl(var(--brand-hue) 60% 60% / 0.16);
+  --on-brand: var(--navy);
   --spotify: #1ed760;
 
-  --bg: hsl(var(--hue) 8% 7%);
-  --bg-alt: hsl(var(--hue) 7% 10%);
-  --surface: hsl(var(--hue) 7% 12%);
-  --border: hsl(var(--hue) 6% 20%);
-  --border-strong: hsl(var(--hue) 5% 34%);
+  --bg: hsl(var(--hue) 47% 9%);
+  --bg-alt: hsl(var(--hue) 42% 12%);
+  --surface: hsl(var(--hue) 40% 14%);
+  --border: hsl(var(--hue) 30% 21%);
+  --border-strong: hsl(var(--hue) 22% 35%);
 
-  --text: hsl(var(--hue) 20% 92%);
-  --text-soft: hsl(var(--hue) 8% 68%);
-  --text-muted: hsl(var(--hue) 6% 56%);
+  --text: hsl(var(--hue) 40% 94%);
+  --text-soft: hsl(var(--hue) 22% 72%);
+  --text-muted: hsl(var(--hue) 16% 60%);
 
-  --nav-bg: hsl(var(--hue) 8% 7% / 0.82);
+  --nav-bg: hsl(var(--hue) 47% 9% / 0.82);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 8px 24px -10px rgba(0, 0, 0, 0.6);
@@ -76,6 +82,9 @@
 [data-style="craigslist"] {
   color-scheme: light;
 
+  --mint: #0000ee;
+  --navy: #000000;
+  --on-brand: #ffffff;
   --brand: #0000ee;
   --brand-600: #0000cc;
   --brand-700: #551a8b;
@@ -317,8 +326,8 @@ textarea {
 }
 
 ::selection {
-  background: var(--brand);
-  color: #fff;
+  background: var(--mint);
+  color: var(--navy);
 }
 
 button {
@@ -429,8 +438,8 @@ samp {
   color: var(--bg);
 }
 .btn-primary:hover {
-  background: var(--brand);
-  color: #fff;
+  background: var(--mint);
+  color: var(--navy);
   transform: translateY(-2px);
 }
 

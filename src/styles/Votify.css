@@ -58,7 +58,7 @@
   font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--on-brand);
   background: var(--votify);
   border: none;
   border-radius: var(--radius-pill);

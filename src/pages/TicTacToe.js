@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { FaGithub, FaHashtag } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
 import {
   makeBoard,
   checkWin,
@@ -233,20 +233,7 @@ function TicTacToe() {
     <div className="tictactoe-page">
       <section className="tictactoe-hero">
         <div className="container">
-          <span className="section-label tictactoe-label">
-            <FaHashtag /> Tic Tac Toe
-          </span>
-          <h1>Play my minimax algorithm</h1>
-          <p>
-            You're X, the computer is O. The computer runs the minimax
-            algorithm I wrote in C++ for a class assignment, ported line for
-            line to JavaScript. On a 3x3 board it searches the whole game tree
-            before every move, so it doesn't lose. You can also expand the grid
-            like the original program allowed. Bigger grids blow the tree up so
-            fast that a full search isn't possible until the board fills in, so
-            early on the computer just takes a square. That tradeoff is what
-            the assignment was about.
-          </p>
+          <h1>Try to beat my minimax algorithm</h1>
           <a
             className="tictactoe-repo"
             href="https://github.com/pattisonb/PA04-Minimax"
@@ -451,6 +438,17 @@ function TicTacToe() {
             </div>
           </>
         )}
+
+        <p className="tree-outro">
+          You're X, the computer is O. The computer runs the minimax algorithm
+          I wrote in C++ for a class assignment, ported line for line to
+          JavaScript. On a 3x3 board it searches the whole game tree before
+          every move, so it doesn't lose. You can also expand the grid like the
+          original program allowed. Bigger grids blow the tree up so fast that
+          a full search isn't possible until the board fills in, so early on
+          the computer just takes a square. That tradeoff is what the
+          assignment was about.
+        </p>
       </div>
     </div>
   );

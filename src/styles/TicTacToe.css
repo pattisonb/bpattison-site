@@ -2,43 +2,20 @@
   padding-bottom: 72px;
 }
 
-.tictactoe-hero {
-  background: linear-gradient(180deg, rgba(245, 158, 11, 0.1) 0%, var(--bg) 100%);
-  padding: 56px 0 36px;
-  margin-bottom: 40px;
-}
-
-.tictactoe-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--gold);
-}
-
-.tictactoe-hero h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  margin: 10px 0 14px;
-}
-
-.tictactoe-hero p {
-  color: var(--text-soft);
-  font-size: 1.08rem;
-  max-width: 620px;
-  margin-bottom: 16px;
-}
-
 .tictactoe-repo {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-weight: 600;
+  margin-top: 20px;
+  font-weight: 700;
   font-size: 0.95rem;
 }
 
+/* the game sits on the same left edge as the heading and the tree */
 .game-area {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 22px;
 }
 
@@ -75,7 +52,6 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
   font-size: 0.95rem;
   font-weight: 500;
@@ -89,7 +65,7 @@
   color: var(--text-soft);
   background: var(--bg-alt);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 6px 14px;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
@@ -186,7 +162,6 @@
 .move-time {
   font-size: 0.9rem;
   color: var(--text-muted);
-  text-align: center;
   max-width: 480px;
 }
 
@@ -203,6 +178,14 @@
   color: var(--text-soft);
   max-width: 640px;
   margin-bottom: 24px;
+}
+
+.tree-outro {
+  color: var(--text-soft);
+  max-width: 640px;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-strong);
 }
 
 .tree-crumbs {
@@ -329,15 +312,17 @@
 .score-chip {
   font-size: 0.78rem;
   font-weight: 600;
+  /* scores sit next to the letter O, so zero gets its slash */
+  font-variant-numeric: slashed-zero;
   color: var(--text-muted);
   background: var(--bg-alt);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 2px 10px;
 }
 
 .score-chip.o-wins {
   color: var(--gold);
-  background: rgba(245, 158, 11, 0.14);
+  background: var(--bg-alt);
 }
 
 .score-chip.x-wins {

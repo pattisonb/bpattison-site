@@ -1,0 +1,299 @@
+/* the feature panel wears the game's own navy and maroon, in every theme */
+.feature {
+  --navy: #16213e;
+  --maroon: #7a1f2b;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  overflow: hidden;
+  padding: clamp(28px, 5vw, 56px);
+  min-height: clamp(320px, 44vw, 440px);
+  border-radius: var(--radius-lg);
+  color: #fff;
+  background-color: var(--navy);
+  /* eased maroon glow rising from the art's corner */
+  background-image: radial-gradient(
+    circle at 88% 100%,
+    color-mix(in srgb, var(--maroon) 100%, transparent) 0%,
+    color-mix(in srgb, var(--maroon) 95.1%, transparent) 10.5%,
+    color-mix(in srgb, var(--maroon) 82.5%, transparent) 19.7%,
+    color-mix(in srgb, var(--maroon) 64.8%, transparent) 28%,
+    color-mix(in srgb, var(--maroon) 45%, transparent) 36%,
+    color-mix(in srgb, var(--maroon) 25.9%, transparent) 44%,
+    color-mix(in srgb, var(--maroon) 10.4%, transparent) 52.7%,
+    color-mix(in srgb, var(--maroon) 1.3%, transparent) 62.5%,
+    transparent 68%
+  );
+  /* a shadow under colour takes that colour */
+  box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--navy) 80%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.feature:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 32px 56px -28px color-mix(in srgb, var(--navy) 95%, transparent);
+}
+
+.feature:focus-visible {
+  outline-color: var(--text);
+}
+
+.feature-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.feature-name img {
+  width: 36px;
+  height: 36px;
+  image-rendering: pixelated;
+}
+
+.feature-line {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: clamp(2.1rem, 6.2vw, 4.2rem);
+  font-weight: 800;
+  max-width: 11em;
+  margin-top: auto;
+}
+
+.feature-cta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--navy);
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 13px 22px;
+  transition: gap 0.2s ease;
+}
+
+.feature:hover .feature-cta {
+  gap: 14px;
+}
+
+.feature-cta svg {
+  font-size: 0.85rem;
+}
+
+.feature-art {
+  position: absolute;
+  right: clamp(-40px, -2vw, -12px);
+  bottom: clamp(-56px, -4vw, -24px);
+  width: clamp(190px, 34vw, 400px);
+  max-width: none;
+  image-rendering: pixelated;
+  transform: rotate(-8deg);
+  transition: transform 0.3s ease;
+}
+
+.feature:hover .feature-art {
+  transform: rotate(-4deg) scale(1.03);
+}
+
+/* project rows: name, what it is, and what to do, on one line */
+.project-rows {
+  list-style: none;
+  margin-top: 28px;
+  border-top: 2px solid var(--text);
+}
+
+.project-row {
+  display: grid;
+  /* fixed tracks so every row shares the same three edges */
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 10.5rem;
+  align-items: baseline;
+  gap: 32px;
+  padding: 26px 0;
+  color: var(--text);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.project-row-title {
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  transition: color 0.15s ease;
+}
+
+.project-row-blurb {
+  color: var(--text-soft);
+  font-size: 1rem;
+}
+
+.project-row-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--brand);
+  transition: gap 0.2s ease;
+}
+
+.project-row-cta svg {
+  font-size: 0.85rem;
+}
+
+.project-row:hover .project-row-title {
+  color: var(--brand);
+}
+
+.project-row:hover .project-row-cta {
+  gap: 13px;
+}
+
+.elsewhere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-top: 26px;
+  color: var(--text-muted);
+}
+
+.elsewhere a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 6px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.elsewhere a:hover {
+  color: var(--brand);
+}
+
+.elsewhere svg {
+  font-size: 0.75rem;
+}
+
+@media (max-width: 760px) {
+  .project-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 22px 0;
+  }
+
+  .project-row-cta {
+    justify-self: start;
+    margin-top: 6px;
+  }
+
+  /* on a phone the art tucks into the corner, clear of the words */
+  .feature {
+    min-height: 400px;
+  }
+
+  .feature-line {
+    max-width: 8.5em;
+    margin-bottom: 8px;
+  }
+
+  .feature-art {
+    width: 128px;
+    right: -18px;
+    bottom: -34px;
+  }
+}
+
+/* craigslist mode: the feature and the rows become plain listings */
+[data-style="craigslist"] .feature {
+  min-height: 0;
+  gap: 8px;
+  padding: 12px;
+  color: #000;
+  background: #fff;
+  border: 1px solid #ddd;
+  text-decoration: none;
+  transform: none;
+}
+
+[data-style="craigslist"] .feature-art {
+  display: none;
+}
+
+[data-style="craigslist"] .feature-name {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 400;
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+[data-style="craigslist"] .feature-line {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #000;
+  max-width: none;
+}
+
+[data-style="craigslist"] .feature-cta,
+[data-style="craigslist"] .project-row-cta {
+  background: none;
+  padding: 0;
+  color: #0000ee;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 400;
+  text-decoration: underline;
+  text-transform: lowercase;
+}
+
+[data-style="craigslist"] .project-rows {
+  border-top: 1px solid #ccc;
+  margin-top: 16px;
+}
+
+[data-style="craigslist"] .project-row {
+  position: relative;
+  gap: 16px;
+  padding: 10px 0 10px 34px;
+  border-bottom: 1px solid #ddd;
+  text-decoration: none;
+}
+
+[data-style="craigslist"] .project-row::before {
+  content: "$0";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  color: #090;
+  font-weight: 700;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+[data-style="craigslist"] .project-row-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 400;
+  font-size: 1.02rem;
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+[data-style="craigslist"] .project-row-blurb {
+  color: #333;
+  font-size: 0.88rem;
+}
+
+[data-style="craigslist"] .elsewhere {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+[data-style="craigslist"] .elsewhere a {
+  color: #0000ee;
+  font-weight: 400;
+}

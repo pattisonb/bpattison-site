@@ -36,9 +36,9 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--brand), var(--violet));
-  color: #fff;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.85rem;
@@ -59,24 +59,32 @@
 }
 
 .nav-link {
-  --nav-accent: var(--brand);
   position: relative;
   color: var(--text-soft);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.95rem;
-  padding: 8px 14px;
-  border-radius: 999px;
-  transition: color 0.18s ease, background 0.18s ease;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  transition: color 0.18s ease;
 }
 
 .nav-link:hover {
-  color: var(--nav-accent);
-  background: color-mix(in srgb, var(--nav-accent) 10%, transparent);
+  color: var(--text);
 }
 
+/* the page you're on gets a hard accent underline, not a soft pill */
 .nav-link.active {
-  color: var(--nav-accent);
-  background: color-mix(in srgb, var(--nav-accent) 13%, transparent);
+  color: var(--text);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 3px;
+  background: var(--brand);
 }
 
 .nav-socials {
@@ -93,15 +101,15 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: var(--radius);
   color: var(--text-soft);
   font-size: 1rem;
   transition: color 0.18s ease, background 0.18s ease, transform 0.18s ease;
 }
 
 .nav-socials a:hover {
-  color: var(--brand);
-  background: var(--brand-soft);
+  color: var(--text);
+  background: var(--bg-alt);
   transform: translateY(-1px);
 }
 
@@ -116,7 +124,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: var(--radius);
   background: none;
   border: none;
   font-size: 1rem;
@@ -126,8 +134,8 @@
 }
 
 .theme-toggle:hover {
-  color: var(--brand);
-  background: var(--brand-soft);
+  color: var(--text);
+  background: var(--bg-alt);
   transform: translateY(-1px);
 }
 
@@ -179,8 +187,16 @@
 
   .nav-link {
     padding: 12px 14px;
-    border-radius: 12px;
     font-size: 1rem;
+  }
+
+  .nav-link.active::after {
+    left: 0;
+    right: auto;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    height: auto;
   }
 
   .nav-socials {
